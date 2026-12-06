@@ -1,159 +1,174 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>G-Z MOTOR TUNER - GAME</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>G-Z MOTOR TUNER 2027 - MOTOGP STYLE</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#080808;color:#fff;min-height:100vh}
-.screen{display:none;min-height:100vh;flex-direction:column;padding:14px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;overflow:hidden}
+.screen{display:none;height:100vh;flex-direction:column}
 .screen.active{display:flex}
-.logo{text-align:center;line-height:.85}
-.gz{font-size:70px;font-weight:900;font-style:italic;text-shadow:0 0 20px #fff}
-.mt{font-size:42px;font-weight:900;color:#ff6a00;-webkit-text-stroke:2px #ffb02e;border:2px solid #ff7a00;border-radius:14px;padding:4px 10px;display:inline-block;box-shadow:0 0 25px rgba(255,100,0,.5);background:#000}
-.hero{margin:14px 0}.hero img{width:100%;border-radius:14px}
-.btns{display:flex;flex-direction:column;gap:12px}
-.btns button{background:#000;border:2px solid #ff7a00;border-radius:999px;padding:16px;color:#fff;font-size:26px;font-weight:900;text-align:left;cursor:pointer}
-.btns button span{margin-right:12px}
-.bottom{display:flex;justify-content:space-between;margin-top:14px}
-.coin{border:1px solid #ff7a00;padding:6px 12px;border-radius:8px;font-weight:900}
-.box{background:#141414;border:1px solid #ff7a00;border-radius:14px;padding:14px;margin-top:12px}
-.box h3{color:#ffb02e;margin-bottom:10px}
-.slider{margin:12px 0}.slider label{display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-bottom:4px}
-.slider input{width:100%;accent-color:#ff7a00}
-canvas{width:100%;background:#000;border-radius:10px;border:1px solid #333}
-.bigbtn{background:#ff7a00;color:#000;border:none;border-radius:999px;padding:16px;font-size:20px;font-weight:900;width:100%;margin-top:10px;cursor:pointer}
-.bigbtn:active{transform:scale(.97)}
-.back{background:none;border:1.5px solid #ff8c1a;color:#ffb02e;padding:8px 16px;border-radius:999px;font-weight:900;cursor:pointer;align-self:flex-start}
-.gauge{display:flex;justify-content:space-between;text-align:center;margin:10px 0}
-.gauge div{background:#000;border:1px solid #ff7a00;border-radius:10px;padding:10px;flex:1;margin:0 4px}
-.gauge b{font-size:26px;color:#ffb02e;display:block}
-.race-track{position:relative;height:180px;background:#1a1a1a;border-radius:14px;overflow:hidden;border:1px solid #333;margin-top:10px}
-.race-track .road{position:absolute;bottom:0;left:0;right:0;height:70px;background:#222;border-top:3px dashed #ff7a00}
-.bike{position:absolute;bottom:15px;font-size:45px;transition:left .1s linear}
-#rpmBar{height:18px;background:#222;border-radius:999px;overflow:hidden;margin-top:8px}
-#rpmFill{height:100%;width:20%;background:linear-gradient(90deg,green,yellow,red);transition:width .1s}
+#menu{padding:14px}
+.logo{text-align:center;line-height:.85}.gz{font-size:64px;font-weight:900;font-style:italic}.mt{font-size:36px;font-weight:900;color:#ff6a00;-webkit-text-stroke:2px #ffb02e;border:2px solid #ff7a00;border-radius:14px;padding:4px 10px;display:inline-block;background:#000}
+.hero{flex:1;margin:12px 0;border-radius:14px;overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover}
+.btns{display:flex;flex-direction:column;gap:10px}.btns button{background:#000;border:2px solid #ff7a00;border-radius:999px;padding:15px;color:#fff;font-size:22px;font-weight:900;text-align:left}
+.box{background:#141414;border:1px solid #ff7a00;border-radius:14px;padding:12px;margin:12px}
+.slider{margin:10px 0}.slider label{display:flex;justify-content:space-between;font-weight:900;font-size:13px}.slider input{width:100%;accent-color:#ff7a00}
+.bigbtn{background:#ff7a00;color:#000;border:none;border-radius:999px;padding:14px;font-size:18px;font-weight:900;width:100%;margin-top:10px}
+/* GAME HUD KAYAK MOTOGP */
+#game{position:relative;flex:1;background:#000}
+#cv{width:100%;height:100%;display:block}
+.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px;pointer-events:none}
+.leader{background:rgba(0,0,0,.75);border-radius:8px;padding:6px 8px;font-size:12px;font-weight:900;line-height:1.6;min-width:110px}
+.leader b{color:#ffb02e}
+.lap{ text-align:right;background:rgba(0,0,0,.75);padding:6px 10px;border-radius:8px;font-weight:900}
+.lap span{font-size:22px;color:#fff}
+.speedo{position:absolute;bottom:95px;right:10px;width:110px;height:110px;background:rgba(0,0,0,.8);border:3px solid #ff7a00;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.speedo b{font-size:32px;color:#fff}.speedo small{font-size:11px;color:#ffb02e;font-weight:900}
+.minimap{position:absolute;bottom:95px;left:10px;width:110px;height:80px;background:rgba(0,0,0,.7);border:1px solid #555;border-radius:10px;padding:4px}
+.controls{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:linear-gradient(transparent,#000)}
+.controls button{padding:16px 4px;border-radius:14px;border:2px solid #ff7a00;background:rgba(20,20,20,.9);color:#fff;font-weight:900;font-size:15px}
+.controls .gas{background:#ff7a00;color:#000;font-size:18px}
+.controls .nitro{background:#7a00ff;color:#fff}
+#msg{position:absolute;top:45%;left:0;right:0;text-align:center;font-size:26px;font-weight:900;text-shadow:0 0 15px #ff7a00;pointer-events:none}
 </style>
 </head>
 <body>
 
-<!-- MENU -->
 <div class="screen active" id="menu">
 <div class="logo"><div class="gz">G-Z</div><div class="mt">MOTOR TUNER</div></div>
 <div class="hero"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80"></div>
 <div class="btns">
-<button onclick="go('garasi')"><span>🏠</span>BEBEK - SETEL MESIN</button>
-<button onclick="go('dyno')"><span>🧭</span>DYNO CHECK - GRAFIK</button>
-<button onclick="go('race')"><span>🏁</span>RACE - BALAPAN BENERAN</button>
-<button onclick="go('garasi')"><span>🏆</span>CLASS - LIAT KELAS</button>
+<button onclick="go('garasi')">🏠 BEBEK - SETEL MESIN</button>
+<button onclick="go('race')">🏁 RACE - MOTOGP STYLE</button>
 </div>
-<div class="bottom"><div class="coin">💎 <span id="coin">12450</span></div><div>⚙️ CENGKUDU GARAGE</div></div>
+<p style="text-align:center;margin-top:10px;color:#aaa;font-size:13px">CENGKUDU 800 MDPL • 2 LAPS • 8 PEMBALAP</p>
 </div>
 
-<!-- GARASI / TUNING -->
 <div class="screen" id="garasi">
-<button class="back" onclick="go('menu')">← MENU</button>
-<div class="box"><h3>🔩 SETEL MESIN - GESER, LANGSUNG NGARUH</h3>
-<div class="gauge"><div><small>HP</small><b id="hpOut">28.5</b></div><div><small>CC</small><b id="ccOut">150</b></div><div><small>TOP SPEED</small><b id="topOut">135</b></div></div>
-<div class="slider"><label><span>UP CC / Piston</span><span id="ccLabel">150cc</span></label><input type="range" min="110" max="200" value="150" oninput="updateTuning()"></div>
-<div class="slider"><label><span>⛽ FUEL / Bahan Bakar</span><span id="fuelLabel">Normal</span></label><input type="range" min="0" max="100" value="50" oninput="updateTuning()"></div>
-<div class="slider"><label><span>🔊 KNALPOT / Suara</span><span id="exLabel">Standar</span></label><input type="range" min="0" max="100" value="30" oninput="updateTuning()"></div>
-<div class="slider"><label><span>⚙️ GEAR / Tarikan</span><span id="gearLabel">Balance</span></label><input type="range" min="0" max="100" value="50" oninput="updateTuning()"></div>
-<canvas id="dynoCanvas" width="320" height="120"></canvas>
-<button class="bigbtn" onclick="revEngine()">🔊 GASSS - TES SUARA MESIN</button>
-<p style="font-size:12px;color:#aaa;margin-top:8px">Geser slider atas, grafik dyno + HP berubah. Pencet GASSS, dengerin suara berubah sesuai knalpot.</p>
+<button onclick="go('menu')" style="align-self:flex-start;background:none;border:1px solid #ff7a00;color:#ffb02e;padding:8px 14px;border-radius:999px;font-weight:900;margin:12px 0 0 12px">← MENU</button>
+<div class="box"><h3 style="color:#ffb02e">SETEL MESIN - NGARUH KE BALAPAN</h3>
+<p>HP: <b id="hpOut" style="font-size:24px;color:#ffb02e">28.5</b> | Top: <b id="topOut">168</b> km/jam</p>
+<div class="slider"><label><span>UP CC</span><span id="ccL">150cc</span></label><input type="range" min="110" max="200" value="150" id="ccS" oninput="upd()"></div>
+<div class="slider"><label><span>FUEL</span><span id="fuelL">Normal</span></label><input type="range" min="0" max="100" value="50" id="fuelS" oninput="upd()"></div>
+<div class="slider"><label><span>KNALPOT</span><span id="exL">Semi</span></label><input type="range" min="0" max="100" value="50" id="exS" oninput="upd()"></div>
+<button class="bigbtn" onclick="go('race')">🏁 GAS BALAPAN →</button>
 </div>
 </div>
 
-<!-- DYNO -->
-<div class="screen" id="dyno">
-<button class="back" onclick="go('menu')">← MENU</button>
-<div class="box"><h3>🧭 DYNO CHECK</h3><p id="dynoText" style="line-height:1.7;font-size:14px"></p><canvas id="dynoCanvas2" width="320" height="140"></canvas></div>
-</div>
-
-<!-- RACE -->
 <div class="screen" id="race">
-<button class="back" onclick="go('menu')">← MENU</button>
-<div class="box"><h3>🏁 RACE - 800 MDPL</h3>
-<div class="gauge"><div><small>KM/JAM</small><b id="speedOut">0</b></div><div><small>RPM</small><b id="rpmOut">2000</b></div><div><small>POSISI</small><b id="posOut">3/3</b></div></div>
-<div id="rpmBar"><div id="rpmFill"></div></div>
-<div class="race-track"><div class="road"></div><div class="bike" id="myBike" style="left:10px">🏍️</div><div class="bike" id="enemy1" style="left:10px;bottom:60px">🏍️</div><div class="bike" id="enemy2" style="left:10px;bottom:100px">🏍️</div></div>
-<button class="bigbtn" id="gasBtn" onmousedown="gasOn()" onmouseup="gasOff()" ontouchstart="gasOn()" ontouchend="gasOff()">🏁 TAHAN UNTUK GASSSS</button>
-<button class="bigbtn" style="background:#222;color:#fff;border:1px solid #ff7a00" onclick="resetRace()">ULANG BALAPAN</button>
-<p id="raceResult" style="margin-top:10px;font-weight:900;color:#ffb02e;text-align:center"></p>
+<div id="game">
+<canvas id="cv"></canvas>
+<div class="hud">
+<div class="leader" id="leader">1. YOU<br>2. BEZ<br>3. PACO<br>4. QUA<br>5. FER<br>6. BAG<br>7. ZAR<br>8. MAR</div>
+<div class="lap"><span id="lapTxt">1 / 2 LAPS</span><br><small id="timeTxt">00:00.0</small><br><small id="posTxt" style="color:#ffb02e;font-size:16px">POSISI 1/8</small></div>
+</div>
+<div class="minimap"><canvas id="mini" width="100" height="70"></canvas><div style="font-size:10px;text-align:center">CENGKUDU GP</div></div>
+<div class="speedo"><b id="spd">0</b><small>KM/JAM</small><small id="gearTxt">GIGI 1</small></div>
+<div id="msg">🏁 GAS UNTUK START!</div>
+<div class="controls">
+<button ontouchstart="left=true" ontouchend="left=false" onmousedown="left=true" onmouseup="left=false">◀ BELOK</button>
+<button class="gas" ontouchstart="gas=true;startEngine()" ontouchend="gas=false" onmousedown="gas=true;startEngine()" onmouseup="gas=false">🏁 GAS</button>
+<button ontouchstart="right=true" ontouchend="right=false" onmousedown="right=true" onmouseup="right=false">BELOK ▶</button>
+<button ontouchstart="brake=true" ontouchend="brake=false" onmousedown="brake=true" onmouseup="brake=false">🛑 REM</button>
+<button class="nitro" onclick="useNitro()">⚡ NITRO</button>
+<button onclick="resetRace()">🔄 ULANG</button>
+</div>
 </div>
 </div>
 
 <script>
-let state={cc:150,fuel:50,ex:30,gear:50,hp:28.5};
-let audioCtx=null;
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id=='dyno')drawDyno2();}
-
-function updateTuning(){
-  let sliders=document.querySelectorAll('#garasi input');
-  state.cc=+sliders[0].value; state.fuel=+sliders[1].value; state.ex=+sliders[2].value; state.gear=+sliders[3].value;
-  let hp = state.cc*0.16 + state.fuel*0.02 + state.ex*0.03 - Math.abs(state.gear-50)*0.02;
-  state.hp=hp;
-  document.getElementById('hpOut').innerText=hp.toFixed(1);
-  document.getElementById('ccOut').innerText=state.cc;
-  document.getElementById('ccLabel').innerText=state.cc+'cc';
-  document.getElementById('fuelLabel').innerText=state.fuel<30?'Irit':state.fuel>70?'Boros - Kenceng':'Normal';
-  document.getElementById('exLabel').innerText=state.ex<30?'Adem':state.ex>70?'Gahar Plong':'Semi Racing';
-  document.getElementById('gearLabel').innerText=state.gear<30?'Tanjakan':state.gear>70?'Top Speed':'Balance';
-  let top=Math.round(90+hp*1.8+ (state.gear-50)*0.3);
-  document.getElementById('topOut').innerText=top;
-  drawDyno();
+let state={cc:150,fuel:50,ex:50,hp:28.5};
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id=='race')resetRace();}
+function upd(){state.cc=+document.getElementById('ccS').value;state.fuel=+document.getElementById('fuelS').value;state.ex=+document.getElementById('exS').value;state.hp=state.cc*0.16+state.fuel*0.02+state.ex*0.03;document.getElementById('hpOut').innerText=state.hp.toFixed(1);document.getElementById('ccL').innerText=state.cc+'cc';document.getElementById('topOut').innerText=Math.round(110+state.hp*2);}
+// SOUND
+let actx=null,osc=null,gain=null;
+function startEngine(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume();if(!osc){osc=actx.createOscillator();gain=actx.createGain();osc.type='sawtooth';osc.frequency.value=70;gain.gain.value=0;let f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;osc.connect(f);f.connect(gain);gain.connect(actx.destination);osc.start();}}catch(e){}}
+// PSEUDO 3D RACE
+let cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W=360,H=520;
+function resize(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;W=cv.width;H=cv.height;}window.addEventListener('resize',resize);resize();
+let pos=0,speed=0,gear=1,lap=1,lapTime=0,playerX=0,left=false,right=false,gas=false,brake=false,nitro=100,lean=0,opponents=[],roadCurve=0,raceOn=false,msgTimer=0;
+let names=['YOU','BEZ','PACO','QUA','FER','BAG','ZAR','MAR'];
+function resetRace(){pos=0;speed=0;gear=1;lap=1;lapTime=0;playerX=0;nitro=100;raceOn=true;opponents=[];for(let i=1;i<8;i++)opponents.push({name:names[i],dist:Math.random()*300-100,speed:0,offset:(Math.random()-0.5)*1.2});document.getElementById('msg').innerText='🏁 GAS UNTUK START!';}
+function useNitro(){if(nitro>25){speed+=50;nitro-=25;document.getElementById('msg').innerText='⚡ NITROOO!';msgTimer=60;}}
+function draw(){
+ // langit + rumput
+ let grd=ctx.createLinearGradient(0,0,0,H*0.55);grd.addColorStop(0,'#87ceeb');grd.addColorStop(1,'#e0f0ff');ctx.fillStyle=grd;ctx.fillRect(0,0,W,H*0.55);
+ ctx.fillStyle='#3a9e3a';ctx.fillRect(0,H*0.45,W,H*0.55);
+ // jalan pseudo 3D - makin ke bawah makin lebar
+ let segments=18;
+ for(let i=segments-1;i>=0;i--){
+   let p=i/segments; // 0 jauh, 1 dekat
+   let y=H*0.45 + Math.pow(p,2.2)*(H*0.55);
+   let h=(H*0.55/segments)*(0.3+p*1.5);
+   let curve=Math.sin(pos*0.0015+i*0.25)* (30+ p*80);
+   let w=40+Math.pow(p,1.8)*(W*0.85);
+   let cx=W/2+curve+playerX*p*-120;
+   // rumput strip
+   if(i%2==0)ctx.fillStyle='#2f8a2f';else ctx.fillStyle='#3a9e3a';
+   ctx.fillRect(0,y,W,h+1);
+   // aspal
+   ctx.fillStyle=i%2==0?'#3a3a3a':'#444';ctx.fillRect(cx-w/2,y,w,h+1);
+   // garis tepi
+   ctx.fillStyle='#ff2222';ctx.fillRect(cx-w/2,y,6,h+1);ctx.fillRect(cx+w/2-6,y,6,h+1);
+   // garis tengah
+   if(i%3==0){ctx.fillStyle='#fff';ctx.fillRect(cx-3,y,w*0.02+3,h+1);}
+ }
+ // musuh - dari jauh ke dekat
+ opponents.forEach(o=>{
+   let rel=(o.dist-pos+2000)%2000;
+   if(rel<600){
+     let p=1-rel/600;
+     let y=H*0.45+Math.pow(p,2)* (H*0.42);
+     let scale=0.2+p*1.1;
+     let cx=W/2+Math.sin(pos*0.0015)*30+o.offset*120 - playerX*80*p;
+     ctx.save();ctx.translate(cx,y);ctx.scale(scale,scale);
+     ctx.fillStyle='#d00';ctx.fillRect(-18,-35,36,60);ctx.fillStyle='#111';ctx.beginPath();ctx.arc(-12,32,12,0,7);ctx.arc(12,32,12,0,7);ctx.arc(-12,-32,12,0,7);ctx.arc(12,-32,12,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 16px Arial';ctx.fillText('🏍️',-14,10);ctx.restore();
+   }
+ });
+ // motor lo - dari belakang, rebah pas belok
+ ctx.save();ctx.translate(W/2+lean*40,H-105);ctx.rotate(lean*0.35);
+ ctx.fillStyle='#ff6a00';ctx.beginPath();ctx.ellipse(0,10,55,28,0,0,7);ctx.fill();
+ ctx.fillStyle='#111';ctx.beginPath();ctx.arc(-38,32,22,0,7);ctx.arc(38,32,22,0,7);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='bold 14px Arial';ctx.fillText('CENGKUDU',-35,-15);
+ ctx.fillStyle='#ff2222';ctx.fillRect(-10,-38,20,18);
+ // rider
+ ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.arc(0,-28,16,0,7);ctx.fill();
+ ctx.restore();
+ // minimap
+ let mc=document.getElementById('mini').getContext('2d');mc.clearRect(0,0,100,70);mc.strokeStyle='#ff7a00';mc.lineWidth=3;mc.beginPath();mc.moveTo(10,60);mc.bezierCurveTo(30,10,70,10,90,60);mc.bezierCurveTo(70,65,30,65,10,60);mc.stroke();mc.fillStyle='#fff';mc.beginPath();mc.arc(10+ (pos%2000)/2000*80,60-Math.sin(pos*0.002)*25,4,0,7);mc.fill();
 }
-function drawDyno(){
-  let c=document.getElementById('dynoCanvas');let ctx=c.getContext('2d');ctx.clearRect(0,0,320,120);ctx.strokeStyle='#ff7a00';ctx.lineWidth=3;ctx.beginPath();
-  for(let x=0;x<=320;x+=10){let rpm=x/320;let y=110 - (Math.pow(rpm,1.5)*80*(state.hp/35) + Math.sin(rpm*5)*5);if(x==0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
-  ctx.fillStyle='#fff';ctx.font='12px Arial';ctx.fillText('Grafik Dyno - HP: '+state.hp.toFixed(1),10,15);
+function loop(){
+ if(!raceOn)return;
+ lapTime+=0.016;
+ if(gas)speed=Math.min(110+state.hp*2,speed+1.2+gear*0.2);
+ else if(brake)speed=Math.max(0,speed-4);
+ else speed=Math.max(0,speed-0.5);
+ if(left){playerX=Math.max(-1,playerX-0.02);lean=Math.max(-1,lean-0.06);}else if(right){playerX=Math.min(1,playerX+0.02);lean=Math.min(1,lean+0.06);}else{lean*=0.9;playerX*=0.98;}
+ if(speed>180)gear=6;else if(speed>140)gear=5;else if(speed>100)gear=4;else if(speed>60)gear=3;else if(speed>30)gear=2;else gear=1;
+ pos+=speed*0.8;
+ if(nitro<100)nitro+=0.05;
+ // musuh jalan
+ opponents.forEach(o=>{o.dist+= (60+Math.random()*40)*0.8;});
+ // lap
+ if(pos>2000){pos=0;lap++;if(lap>2){raceOn=false;document.getElementById('msg').innerText='🏆 FINISH! LAP 2 SELESAI';return;}}
+ // posisi
+ let ahead=opponents.filter(o=>((o.dist-pos+2000)%2000)<300).length;
+ let rank=1+ahead;
+ document.getElementById('spd').innerText=Math.round(speed);
+ document.getElementById('gearTxt').innerText='GIGI '+gear;
+ document.getElementById('lapTxt').innerText=lap+' / 2 LAPS';
+ document.getElementById('timeTxt').innerText='00:'+lapTime.toFixed(1);
+ document.getElementById('posTxt').innerText='POSISI '+rank+'/8';
+ let leaderHtml='';let order=[{name:'YOU',d:0},...opponents.map(o=>({name:o.name,d:(o.dist-pos+2000)%2000}))].sort((a,b)=>a.d-b.d);
+ order.slice(0,8).forEach((o,i)=>{leaderHtml+=(i+1)+'. '+o.name+'<br>'});document.getElementById('leader').innerHTML=leaderHtml;
+ if(actx&&gain&&osc){osc.frequency.setTargetAtTime(60+speed*1.5,actx.currentTime,0.05);gain.gain.setTargetAtTime(gas?0.15:0.04,actx.currentTime,0.1);}
+ if(msgTimer>0){msgTimer--;if(msgTimer==0)document.getElementById('msg').innerText='';}
+ draw();
+ requestAnimationFrame(loop);
 }
-function drawDyno2(){
-  document.getElementById('dynoText').innerText='HP: '+state.hp.toFixed(1)+' HP\nCC: '+state.cc+'cc\nKetinggian: 800 mdpl\n\nKurva di bawah = tenaga dari RPM bawah ke atas. Makin tinggi ujungnya, makin kenceng top speed lo.';
-  let c=document.getElementById('dynoCanvas2');let ctx=c.getContext('2d');ctx.clearRect(0,0,320,140);ctx.strokeStyle='#ffb02e';ctx.lineWidth=3;ctx.beginPath();
-  for(let x=0;x<=320;x+=10){let rpm=x/320;let y=130 - (Math.pow(rpm,1.6)*100*(state.hp/35));if(x==0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
-}
-function revEngine(){
-  try{
-    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    let osc=audioCtx.createOscillator();let gain=audioCtx.createGain();
-    osc.type='sawtooth';
-    let baseFreq=60 + state.ex*0.8 + state.cc*0.2;
-    osc.frequency.setValueAtTime(baseFreq,audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(baseFreq*3,audioCtx.currentTime+0.6);
-    osc.frequency.exponentialRampToValueAtTime(baseFreq,audioCtx.currentTime+1.2);
-    gain.gain.setValueAtTime(0.25,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+1.3);
-    osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+1.3);
-  }catch(e){alert('Aktifin suara di HP dulu, Jendral. Pencet lagi.')}
-}
-// RACE LOGIC
-let speed=0,rpm=2000,myX=10,e1=10,e2=10,racing=false,gas=false;
-function gasOn(){gas=true;if(!racing){racing=true;raceLoop();}revEngine()}
-function gasOff(){gas=false}
-function raceLoop(){
-  if(!racing) return;
-  if(gas){speed=Math.min(180,speed+2+state.hp*0.05);rpm=Math.min(12000,rpm+300);}
-  else{speed=Math.max(0,speed-1.5);rpm=Math.max(2000,rpm-200);}
-  myX=Math.min(280,myX+speed*0.05);e1=Math.min(280,e1+ (1.2+Math.random()*1.5));e2=Math.min(280,e2+ (1+Math.random()*1.8));
-  document.getElementById('myBike').style.left=myX+'px';
-  document.getElementById('enemy1').style.left=e1+'px';
-  document.getElementById('enemy2').style.left=e2+'px';
-  document.getElementById('speedOut').innerText=Math.round(speed);
-  document.getElementById('rpmOut').innerText=Math.round(rpm);
-  document.getElementById('rpmFill').style.width=(rpm/12000*100)+'%';
-  let pos=1;if(e1>myX)pos++;if(e2>myX)pos++;
-  document.getElementById('posOut').innerText=pos+'/3';
-  if(myX>=280||e1>=280||e2>=280){
-    racing=false;
-    if(myX>=e1&&myX>=e2){document.getElementById('raceResult').innerText='🏆 MENANG! +500 💎';let c=document.getElementById('coin');c.innerText=+c.innerText+500;}
-    else document.getElementById('raceResult').innerText='Kalah... Naikkin CC & Fuel di garasi, coba lagi!';
-    return;
-  }
-  requestAnimationFrame(raceLoop);
-}
-function resetRace(){speed=0;rpm=2000;myX=10;e1=10;e2=10;racing=false;gas=false;document.getElementById('raceResult').innerText='';document.getElementById('myBike').style.left='10px';document.getElementById('enemy1').style.left='10px';document.getElementById('enemy2').style.left='10px';}
-updateTuning();
+upd();loop();
 </script>
 </body>
 </html>

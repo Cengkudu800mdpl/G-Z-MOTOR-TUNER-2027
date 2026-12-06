@@ -3,32 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>G-Z MOTOR TUNER 2027</title>
+<title>G-Z MOTOR TUNER</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#0a0a0a;color:white;text-align:center}
-header{padding:40px 20px;background:linear-gradient(135deg,#ffcc00,#ff6600)}
-header h1{color:#000;margin:0;font-size:32px}
-header p{color:#000;font-weight:bold}
-.box{padding:30px 20px}
-.card{background:#1a1a1a;padding:20px;margin:15px;border-radius:15px;border:1px solid #ffcc00}
-button{background:#ffcc00;border:none;padding:15px 25px;font-size:18px;font-weight:bold;border-radius:10px;width:100%}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Black,sans-serif}
+body{background:#0a0a0a;color:#fff;min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+/* ===== MENU UTAMA ===== */
+#menu{background:radial-gradient(circle at 50% 40%, #2a1200 0%, #050505 70%);padding:18px 16px 12px}
+.logo{text-align:center;line-height:.85;margin-bottom:8px}
+.logo .gz{font-size:78px;font-weight:900;letter-spacing:-2px;color:#fff;text-shadow:0 0 20px rgba(255,255,255,.6);font-style:italic}
+.logo .mt{font-size:48px;font-weight:900;letter-spacing:1px;color:#ff6a00;-webkit-text-stroke:2px #ffb02e;text-shadow:0 0 18px #ff5a00,0 0 35px #ff5a00;border:2px solid #ff7a00;border-radius:14px;padding:4px 10px;display:inline-block;box-shadow:0 0 25px rgba(255,100,0,.5);background:rgba(0,0,0,.5)}
+.hero{flex:1;display:flex;align-items:center;justify-content:center;min-height:300px}
+.hero img{width:100%;max-width:520px;border-radius:16px;filter:drop-shadow(0 0 25px rgba(255,100,0,.4))}
+.btns{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.btns button{background:rgba(0,0,0,.75);border:2px solid #ff7a00;border-radius:999px;padding:16px 20px;color:#fff;font-size:28px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:16px;cursor:pointer;box-shadow:0 0 18px rgba(255,100,0,.35);text-align:left}
+.btns button:active{transform:scale(.97);background:#ff7a00}
+.btns button span{font-size:32px;min-width:44px;text-align:center}
+.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:0 2px}
+.coin{background:rgba(0,0,0,.7);border:1px solid #ff7a00;border-radius:8px;padding:6px 12px;font-size:18px;font-weight:900}
+.gear{font-size:28px;background:rgba(0,0,0,.7);border:1px solid #ff7a00;border-radius:10px;padding:6px 10px}
+/* ===== GARASI ===== */
+#garasi{padding:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.logo2{border:1.5px solid #ff8c1a;border-radius:12px;padding:7px 10px;font-weight:900;font-size:13px;display:flex;gap:7px;align-items:center;background:rgba(0,0,0,.7)}
+.power{text-align:right;border:1.5px solid #ff8c1a;border-radius:10px;padding:6px 10px;background:rgba(0,0,0,.75)}
+.power small{font-size:10px;letter-spacing:3px;color:#ffb15e;font-weight:900}
+.power b{font-size:36px;color:#ffb02e;display:block;line-height:1}
+.power i{font-style:normal;font-size:11px;font-weight:900;background:#1a1a1a;padding:2px 6px;border-radius:4px}
+.power em{font-style:normal;font-size:10px;display:block;color:#ffb15e;font-weight:700;margin-top:2px}
+.g-hero{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 0}
+.g-hero img{width:100%;max-width:520px;border-radius:14px}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:1.5px solid #ff8c1a;border-radius:18px;padding:12px;background:rgba(10,10,15,.9)}
+.menu button{background:#0d0d0d;border:1.5px solid #ff8c1a;border-radius:14px;color:#ffb02e;padding:14px 4px;font-weight:900;font-size:12px;cursor:pointer}
+.menu button span{font-size:26px;display:block;margin-bottom:6px}
+.result{margin:12px 0;background:#141414;border:1px solid #333;border-radius:14px;padding:14px;display:none}
+.result h3{color:#ffb02e;font-size:15px;margin-bottom:8px}
+.result p{font-size:13px;line-height:1.6;color:#ddd;white-space:pre-line}
+.back{background:none;border:1.5px solid #ff8c1a;color:#ffb02e;padding:8px 16px;border-radius:999px;font-weight:900;cursor:pointer;margin-bottom:10px}
 </style>
 </head>
 <body>
-<header>
-<h1>G-Z MOTOR TUNER</h1>
-<p>CENGKUDU GARAGE - 2027</p>
-</header>
-<div class="box">
-<div class="card">
-<h2>SELAMAT DATANG JENDRAL</h2>
-<p>Aplikasi tuner motor buatan Cengkudu 800mdpl.</p>
+
+<!-- MENU UTAMA - GAMBAR YANG LO MAU -->
+<div class="screen active" id="menu">
+  <div class="logo"><div class="gz">G-Z</div><div class="mt">MOTOR TUNER</div></div>
+  <div class="hero">
+    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80" alt="Bebek Cengkudu">
+  </div>
+  <div class="btns">
+    <button onclick="openGarasi()"><span>🏠</span> BEBEK</button>
+    <button onclick="showInfo('DYNO CHECK','Hasil Dyno Terakhir:\n\n28.5 HP @ 9500 RPM\nTorsi: 18.2 Nm\n\nStatus: SIAP BALAP\nRekomendasi: Naikkin HP ke 30 HP pake UP CC.')"><span>🧭</span> DYNO CHECK</button>
+    <button onclick="showInfo('RACE','MODE RACE AKTIF 🏁\n\n- Fuel: Boros dikit, tenaga maksimal\n- Gear: 14-36 buat top speed\n- Knalpot: Plong\n\nSiap gas di 800mdpl!')"><span>🏁</span> RACE</button>
+    <button onclick="showInfo('CLASS','KELAS BALAP:\n\n- BEBEK 130cc STD\n- BEBEK 150cc TU\n- BEBEK 200cc FFA\n\nMotor lo sekarang: CG-BBK-001\nMasuk kelas: 150cc TU')"><span>🏆</span> CLASS</button>
+  </div>
+  <div class="bottom"><div class="coin">💎 12,450</div><div class="gear" onclick="showInfo('SETTING','Setting Garasi:\n\n- Ganti foto motor\n- Ganti nama team\n- Ganti target HP\n\nBilang aja ke Muse mau diubah apa.')">⚙️</div></div>
+  <div id="menuResult" class="result"><h3 id="mTitle"></h3><p id="mText"></p></div>
 </div>
-<div class="card">
-<h3>PILIH MOTOR</h3>
-<p>Beat - Vario - NMAX - Aerox - PCX</p>
-<button onclick="alert('SIAP JENDRAL! FITUR TUNER SEGERA DIBUKA')">MULAI TUNING</button>
+
+<!-- GARASI - GAMBAR KEDUA -->
+<div class="screen" id="garasi">
+  <button class="back" onclick="backMenu()">← KEMBALI KE MENU</button>
+  <div class="top">
+    <div class="logo2">⚙️ CENGKUDU<br>GARAGE</div>
+    <div class="power"><small>POWER</small><b id="hpText">28.5 HP</b><i>CG-BBK-001</i><em>CENGKUDU KILLER</em></div>
+  </div>
+  <div class="g-hero"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80"></div>
+  <div class="menu">
+    <button onclick="upCC()"><span>🔩</span>UP CC</button>
+    <button onclick="showGarasi('FUEL SETTING','Setting 800mdpl:\n- PJ turun 1 step\n- MJ turun 2 step\n- AFR 12.8 - 13.2')"><span>💧</span>FUEL SETTING</button>
+    <button onclick="showGarasi('CHANGE SOUND','Rekomendasi: Bass Adem / Gahar\nLeher 28-32mm, Silencer 30-35cm')"><span>🔊</span>CHANGE SOUND</button>
+    <button onclick="showGarasi('PULL SETTING','Tanjakan: Gear 14-40, Roller -2gr\nTop Speed: Gear 15-36\nHarian: Gear 14-38')"><span>⬇️</span>PULL SETTING</button>
+  </div>
+  <div class="result" id="gResult"><h3 id="gTitle"></h3><p id="gText"></p></div>
 </div>
-</div>
+
+<script>
+function openGarasi(){document.getElementById('menu').classList.remove('active');document.getElementById('garasi').classList.add('active');window.scrollTo(0,0)}
+function backMenu(){document.getElementById('garasi').classList.remove('active');document.getElementById('menu').classList.add('active');window.scrollTo(0,0)}
+function showInfo(t,txt){let b=document.getElementById('menuResult');b.style.display='block';document.getElementById('mTitle').innerText=t;document.getElementById('mText').innerText=txt;b.scrollIntoView({behavior:'smooth'})}
+let cc=150;
+function upCC(){cc=cc>=200?130:cc+20;let hp=(cc*0.19).toFixed(1);document.getElementById('hpText').innerText=hp+' HP';showGarasi('UP CC','CC: '+cc+'cc\nPower: '+hp+' HP\nPiston: '+(cc>160?'63-65mm':'58-62mm'))}
+function showGarasi(t,txt){let b=document.getElementById('gResult');b.style.display='block';document.getElementById('gTitle').innerText=t;document.getElementById('gText').innerText=txt}
+</script>
 </body>
 </html>

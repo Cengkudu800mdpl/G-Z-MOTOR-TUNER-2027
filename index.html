@@ -1,38 +1,71 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>G-Z MOTOR TUNER - FIX TOMBOL</title>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>G-Z MOTOR TUNER - FINAL</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#000;color:#fff}
-.page{display:none;padding:14px;padding-bottom:120px}
-#menu{display:block}
-.page:target{display:block}
-.page:target ~ #menu{display:none}
-.gz{font-size:60px;font-weight:900;font-style:italic;text-align:center}
-.mt{font-size:32px;font-weight:900;color:#ff6a00;border:2px solid #ff7a00;border-radius:14px;text-align:center;padding:4px}
-.hero{margin:12px 0;border-radius:14px;overflow:hidden;height:340px}
-.hero img{width:100%;height:100%;object-fit:cover}
-a.btn{display:block;background:#000;border:2px solid #ff7a00;border-radius:999px;padding:18px;color:#fff;font-size:22px;font-weight:900;text-decoration:none;margin-bottom:12px}
-.box{background:#141414;border:1px solid #ff7a00;border-radius:14px;padding:14px}
-.big{background:#ff7a00;color:#000;border-radius:999px;padding:16px;display:block;text-align:center;font-weight:900;text-decoration:none;margin-top:14px;font-size:20px}
-#road{height:380px;border-radius:14px;background:url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80') center/cover;position:relative;overflow:hidden}
-#rider{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:220px}
-#rider img{width:100%;border-radius:16px}
-.hud{background:#111;padding:10px;border-radius:10px;margin-top:10px;font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;overflow:hidden}
+.screen{display:none;height:100vh;flex-direction:column}.screen.active{display:flex}
+#menu{padding:14px}.gz{font-size:64px;font-weight:900;font-style:italic;text-align:center;line-height:.8}.mt{font-size:36px;font-weight:900;color:#ff6a00;-webkit-text-stroke:2px #ffb02e;border:2px solid #ff7a00;border-radius:14px;padding:4px 10px;display:inline-block;text-align:center}
+.hero{flex:1;margin:12px 0;border-radius:14px;overflow:hidden}.hero img{width:100%;height:100%;object-fit:cover}
+.btns button{display:block;width:100%;background:#000;border:2px solid #ff7a00;border-radius:999px;padding:15px;color:#fff;font-size:22px;font-weight:900;text-align:left;margin-bottom:10px}
+.box{background:#141414;border:1px solid #ff7a00;border-radius:14px;padding:12px;margin:12px}.bigbtn{background:#ff7a00;color:#000;border:none;border-radius:999px;padding:14px;font-size:18px;font-weight:900;width:100%;margin-top:10px}
+input{width:100%;accent-color:#ff7a00}
+/* RACE - FOTO BENERAN, BUKAN KOTAK */
+#raceGame{position:relative;flex:1;overflow:hidden;background:#000}
+#road{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80') center/cover;transform:scale(1.15)}
+#road::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.2))}
+#rider{position:absolute;left:50%;bottom:95px;transform:translateX(-50%);width:250px;transition:transform .1s;z-index:3;filter:drop-shadow(0 10px 15px rgba(0,0,0,.6))}
+#rider img{width:100%}
+.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px;z-index:5}
+.leader,.lap{background:rgba(0,0,0,.75);border-radius:8px;padding:6px 10px;font-weight:900;font-size:13px;line-height:1.5}
+.speedo{position:absolute;bottom:110px;right:10px;width:110px;height:110px;background:rgba(0,0,0,.85);border:3px solid #ff7a00;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5}
+.speedo b{font-size:32px}.speedo small{color:#ffb02e;font-weight:900;font-size:11px}
+.controls{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;background:#000;z-index:10}
+.controls button{padding:16px 4px;border-radius:14px;border:2px solid #ff7a00;background:#1a1a1a;color:#fff;font-weight:900;font-size:15px}
+.controls .gas{background:#ff7a00;color:#000}.controls .nitro{background:#7a00ff}
+#msg{position:absolute;top:40%;left:0;right:0;text-align:center;font-size:28px;font-weight:900;text-shadow:0 0 15px #ff7a00;z-index:6}
+.speedlines{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(90deg,transparent 0 80px,rgba(255,255,255,.15) 80px 82px);z-index:4}
 </style></head><body>
 
-<div class="page" id="garasi">
-<a class="btn" href="#menu">← MENU</a>
-<div class="box"><h3 style="color:#ffb02e">SETEL MESIN</h3><p style="margin:12px 0;font-size:20px">HP: <b style="color:#ffb02e">28.5</b> | Top: <b>168</b></p><p>CC 150 • FUEL 50 • KNALPOT 50</p><a class="big" href="#race">🏁 GAS BALAPAN →</a></div>
-</div>
+<div class="screen active" id="menu"><div class="gz">G-Z</div><div style="text-align:center"><div class="mt">MOTOR TUNER</div></div><div class="hero"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80"></div><div class="btns"><button onclick="go('garasi')">🏠 BEBEK - SETEL MESIN</button><button onclick="go('race')">🏁 RACE - MOTOGP STYLE</button></div><p style="text-align:center;color:#aaa;font-size:13px">CENGKUDU 800 MDPL • 2 LAPS • 8 PEMBALAP</p></div>
 
-<div class="page" id="race">
-<a class="btn" href="#menu">← MENU</a>
-<div id="road"><div id="rider"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80"></div></div>
-<div class="hud">1 / 2 LAPS • POSISI 1/8 • <span style="color:#ffb02e">0 KM/JAM</span><br><small>Ini halaman RACE - kalo udah kebuka berarti tombolnya HIDUP</small></div>
-<a class="big" href="#menu">← BALIK MENU</a>
-</div>
+<div class="screen" id="garasi"><button onclick="go('menu')" style="align-self:flex-start;background:none;border:1px solid #ff7a00;color:#ffb02e;padding:8px 14px;border-radius:999px;font-weight:900;margin:12px 0 0 12px">← MENU</button><div class="box"><h3 style="color:#ffb02e">SETEL MESIN</h3><p>HP: <b id="hpOut" style="font-size:24px;color:#ffb02e">28.5</b> | Top: <b id="topOut">168</b></p><label>UP CC <span id="ccL">150cc</span></label><input type="range" min="110" max="200" value="150" id="ccS" oninput="upd()"><label>FUEL</label><input type="range" min="0" max="100" value="50" id="fuelS" oninput="upd()"><label>KNALPOT</label><input type="range" min="0" max="100" value="50" id="exS" oninput="upd()"><button class="bigbtn" onclick="go('race')">🏁 GAS BALAPAN →</button></div></div>
 
-<div id="menu"><div class="gz">G-Z</div><div class="mt">MOTOR TUNER</div><div class="hero"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80"></div><a class="btn" href="#garasi">🏠 BEBEK - SETEL MESIN</a><a class="btn" href="#race">🏁 RACE - MOTOGP STYLE</a><p style="text-align:center;color:#aaa">CENGKUDU 800 MDPL • 2 LAPS • 8 PEMBALAP</p></div>
+<div class="screen" id="race"><div id="raceGame">
+<div id="road"></div><div class="speedlines" id="lines"></div>
+<div id="rider"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=600&q=80" style="border-radius:20px"></div>
+<div class="hud"><div class="leader" id="leader">1. YOU<br>2. BEZ<br>3. PACO<br>4. QUA<br>5. FER<br>6. BAG<br>7. ZAR<br>8. MAR</div><div class="lap"><span id="lapTxt" style="font-size:22px">1 / 2 LAPS</span><br><small id="timeTxt">00:00.0</small><br><small id="posTxt" style="color:#ffb02e;font-size:16px">POSISI 1/8</small></div></div>
+<div class="speedo"><b id="spd">0</b><small>KM/JAM</small><small id="gearTxt">GIGI 1</small></div>
+<div id="msg">🏁 TAHAN GAS!</div>
+<div class="controls"><button ontouchstart="left=true" ontouchend="left=false" onmousedown="left=true" onmouseup="left=false">◀ BELOK</button><button class="gas" ontouchstart="gas=true;startEngine()" ontouchend="gas=false" onmousedown="gas=true;startEngine()" onmouseup="gas=false">🏁 GAS</button><button ontouchstart="right=true" ontouchend="right=false" onmousedown="right=true" onmouseup="right=false">BELOK ▶</button><button ontouchstart="brake=true" ontouchend="brake=false" onmousedown="brake=true" onmouseup="brake=false">🛑 REM</button><button class="nitro" onclick="useNitro()">⚡ NITRO</button><button onclick="resetRace()">🔄 ULANG</button></div>
+</div></div>
 
-</body></html>
+<script>
+let hp=28.5,cc=150;
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id=='race')resetRace();}
+function upd(){cc=+document.getElementById('ccS').value;hp=cc*0.16+ (+document.getElementById('fuelS').value)*0.02 + (+document.getElementById('exS').value)*0.03;document.getElementById('hpOut').innerText=hp.toFixed(1);document.getElementById('ccL').innerText=cc+'cc';document.getElementById('topOut').innerText=Math.round(110+hp*2);}
+let actx,osc,gain;function startEngine(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume();if(!osc){osc=actx.createOscillator();gain=actx.createGain();osc.type='sawtooth';osc.frequency.value=70;gain.gain.value=0;let f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;osc.connect(f);f.connect(gain);gain.connect(actx.destination);osc.start();}}catch(e){}}
+let pos=0,speed=0,gear=1,lap=1,lapTime=0,left=false,right=false,gas=false,brake=false,nitro=100,lean=0,raceOn=true,bgY=0;
+let names=['YOU','BEZ','PACO','QUA','FER','BAG','ZAR','MAR'],opp=[];
+function resetRace(){pos=0;speed=0;gear=1;lap=1;lapTime=0;nitro=100;raceOn=true;opp=[];for(let i=1;i<8;i++)opp.push({name:names[i],dist:Math.random()*300});document.getElementById('msg').innerText='🏁 TAHAN GAS!';}
+function useNitro(){if(nitro>25){speed+=45;nitro-=25;document.getElementById('msg').innerText='⚡ NITROOO!';}}
+function loop(){
+ if(!raceOn)return;lapTime+=0.016;
+ if(gas)speed=Math.min(110+hp*2,speed+1.4);else if(brake)speed=Math.max(0,speed-4);else speed=Math.max(0,speed-0.5);
+ if(left)lean=Math.max(-1,lean-0.07);else if(right)lean=Math.min(1,lean+0.07);else lean*=0.9;
+ if(speed>180)gear=6;else if(speed>140)gear=5;else if(speed>100)gear=4;else if(speed>60)gear=3;else if(speed>30)gear=2;else gear=1;
+ pos+=speed*0.8;bgY+=speed*0.15;if(nitro<100)nitro+=0.05;
+ opp.forEach(o=>o.dist+=(60+Math.random()*30)*0.8);
+ if(pos>2000){pos=0;lap++;if(lap>2){raceOn=false;document.getElementById('msg').innerText='🏆 FINISH!';return;}}
+ let rank=1+opp.filter(o=>((o.dist-pos+2000)%2000)<300).length;
+ document.getElementById('spd').innerText=Math.round(speed);document.getElementById('gearTxt').innerText='GIGI '+gear;document.getElementById('lapTxt').innerText=lap+' / 2 LAPS';document.getElementById('timeTxt').innerText='00:'+lapTime.toFixed(1);document.getElementById('posTxt').innerText='POSISI '+rank+'/8';
+ let order=[{name:'YOU',d:0},...opp.map(o=>({name:o.name,d:(o.dist-pos+2000)%2000}))].sort((a,b)=>a.d-b.d);let h='';order.slice(0,8).forEach((o,i)=>h+=(i+1)+'. '+o.name+'<br>');document.getElementById('leader').innerHTML=h;
+ let road=document.getElementById('road');road.style.backgroundPosition='center '+(bgY%400)+'px';
+ road.style.transform=`scale(${1.15+speed*0.0002}) translateX(${lean*-15}px)`;
+ document.getElementById('rider').style.transform=`translateX(calc(-50% + ${lean*45}px)) rotate(${lean*8}deg)`;
+ document.getElementById('lines').style.opacity=speed>100?0.6:0;
+ if(actx&&gain&&osc){osc.frequency.setTargetAtTime(60+speed*1.5,actx.currentTime,0.05);gain.gain.setTargetAtTime(gas?0.15:0.04,actx.currentTime,0.1);}
+ requestAnimationFrame(loop);
+}
+upd();resetRace();loop();
+</script></body></html>

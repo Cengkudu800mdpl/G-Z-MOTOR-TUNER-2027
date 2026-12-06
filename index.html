@@ -1,90 +1,159 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>G-Z MOTOR TUNER</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G-Z MOTOR TUNER - GAME</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Black,sans-serif}
-body{background:#0a0a0a;color:#fff;min-height:100vh;overflow-x:hidden}
-.screen{display:none;min-height:100vh;flex-direction:column}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#080808;color:#fff;min-height:100vh}
+.screen{display:none;min-height:100vh;flex-direction:column;padding:14px}
 .screen.active{display:flex}
-/* ===== MENU UTAMA ===== */
-#menu{background:radial-gradient(circle at 50% 40%, #2a1200 0%, #050505 70%);padding:18px 16px 12px}
-.logo{text-align:center;line-height:.85;margin-bottom:8px}
-.logo .gz{font-size:78px;font-weight:900;letter-spacing:-2px;color:#fff;text-shadow:0 0 20px rgba(255,255,255,.6);font-style:italic}
-.logo .mt{font-size:48px;font-weight:900;letter-spacing:1px;color:#ff6a00;-webkit-text-stroke:2px #ffb02e;text-shadow:0 0 18px #ff5a00,0 0 35px #ff5a00;border:2px solid #ff7a00;border-radius:14px;padding:4px 10px;display:inline-block;box-shadow:0 0 25px rgba(255,100,0,.5);background:rgba(0,0,0,.5)}
-.hero{flex:1;display:flex;align-items:center;justify-content:center;min-height:300px}
-.hero img{width:100%;max-width:520px;border-radius:16px;filter:drop-shadow(0 0 25px rgba(255,100,0,.4))}
-.btns{display:flex;flex-direction:column;gap:12px;margin-top:6px}
-.btns button{background:rgba(0,0,0,.75);border:2px solid #ff7a00;border-radius:999px;padding:16px 20px;color:#fff;font-size:28px;font-weight:900;letter-spacing:1px;display:flex;align-items:center;gap:16px;cursor:pointer;box-shadow:0 0 18px rgba(255,100,0,.35);text-align:left}
-.btns button:active{transform:scale(.97);background:#ff7a00}
-.btns button span{font-size:32px;min-width:44px;text-align:center}
-.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:0 2px}
-.coin{background:rgba(0,0,0,.7);border:1px solid #ff7a00;border-radius:8px;padding:6px 12px;font-size:18px;font-weight:900}
-.gear{font-size:28px;background:rgba(0,0,0,.7);border:1px solid #ff7a00;border-radius:10px;padding:6px 10px}
-/* ===== GARASI ===== */
-#garasi{padding:14px}
-.top{display:flex;justify-content:space-between;align-items:flex-start}
-.logo2{border:1.5px solid #ff8c1a;border-radius:12px;padding:7px 10px;font-weight:900;font-size:13px;display:flex;gap:7px;align-items:center;background:rgba(0,0,0,.7)}
-.power{text-align:right;border:1.5px solid #ff8c1a;border-radius:10px;padding:6px 10px;background:rgba(0,0,0,.75)}
-.power small{font-size:10px;letter-spacing:3px;color:#ffb15e;font-weight:900}
-.power b{font-size:36px;color:#ffb02e;display:block;line-height:1}
-.power i{font-style:normal;font-size:11px;font-weight:900;background:#1a1a1a;padding:2px 6px;border-radius:4px}
-.power em{font-style:normal;font-size:10px;display:block;color:#ffb15e;font-weight:700;margin-top:2px}
-.g-hero{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 0}
-.g-hero img{width:100%;max-width:520px;border-radius:14px}
-.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:1.5px solid #ff8c1a;border-radius:18px;padding:12px;background:rgba(10,10,15,.9)}
-.menu button{background:#0d0d0d;border:1.5px solid #ff8c1a;border-radius:14px;color:#ffb02e;padding:14px 4px;font-weight:900;font-size:12px;cursor:pointer}
-.menu button span{font-size:26px;display:block;margin-bottom:6px}
-.result{margin:12px 0;background:#141414;border:1px solid #333;border-radius:14px;padding:14px;display:none}
-.result h3{color:#ffb02e;font-size:15px;margin-bottom:8px}
-.result p{font-size:13px;line-height:1.6;color:#ddd;white-space:pre-line}
-.back{background:none;border:1.5px solid #ff8c1a;color:#ffb02e;padding:8px 16px;border-radius:999px;font-weight:900;cursor:pointer;margin-bottom:10px}
+.logo{text-align:center;line-height:.85}
+.gz{font-size:70px;font-weight:900;font-style:italic;text-shadow:0 0 20px #fff}
+.mt{font-size:42px;font-weight:900;color:#ff6a00;-webkit-text-stroke:2px #ffb02e;border:2px solid #ff7a00;border-radius:14px;padding:4px 10px;display:inline-block;box-shadow:0 0 25px rgba(255,100,0,.5);background:#000}
+.hero{margin:14px 0}.hero img{width:100%;border-radius:14px}
+.btns{display:flex;flex-direction:column;gap:12px}
+.btns button{background:#000;border:2px solid #ff7a00;border-radius:999px;padding:16px;color:#fff;font-size:26px;font-weight:900;text-align:left;cursor:pointer}
+.btns button span{margin-right:12px}
+.bottom{display:flex;justify-content:space-between;margin-top:14px}
+.coin{border:1px solid #ff7a00;padding:6px 12px;border-radius:8px;font-weight:900}
+.box{background:#141414;border:1px solid #ff7a00;border-radius:14px;padding:14px;margin-top:12px}
+.box h3{color:#ffb02e;margin-bottom:10px}
+.slider{margin:12px 0}.slider label{display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-bottom:4px}
+.slider input{width:100%;accent-color:#ff7a00}
+canvas{width:100%;background:#000;border-radius:10px;border:1px solid #333}
+.bigbtn{background:#ff7a00;color:#000;border:none;border-radius:999px;padding:16px;font-size:20px;font-weight:900;width:100%;margin-top:10px;cursor:pointer}
+.bigbtn:active{transform:scale(.97)}
+.back{background:none;border:1.5px solid #ff8c1a;color:#ffb02e;padding:8px 16px;border-radius:999px;font-weight:900;cursor:pointer;align-self:flex-start}
+.gauge{display:flex;justify-content:space-between;text-align:center;margin:10px 0}
+.gauge div{background:#000;border:1px solid #ff7a00;border-radius:10px;padding:10px;flex:1;margin:0 4px}
+.gauge b{font-size:26px;color:#ffb02e;display:block}
+.race-track{position:relative;height:180px;background:#1a1a1a;border-radius:14px;overflow:hidden;border:1px solid #333;margin-top:10px}
+.race-track .road{position:absolute;bottom:0;left:0;right:0;height:70px;background:#222;border-top:3px dashed #ff7a00}
+.bike{position:absolute;bottom:15px;font-size:45px;transition:left .1s linear}
+#rpmBar{height:18px;background:#222;border-radius:999px;overflow:hidden;margin-top:8px}
+#rpmFill{height:100%;width:20%;background:linear-gradient(90deg,green,yellow,red);transition:width .1s}
 </style>
 </head>
 <body>
 
-<!-- MENU UTAMA - GAMBAR YANG LO MAU -->
+<!-- MENU -->
 <div class="screen active" id="menu">
-  <div class="logo"><div class="gz">G-Z</div><div class="mt">MOTOR TUNER</div></div>
-  <div class="hero">
-    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80" alt="Bebek Cengkudu">
-  </div>
-  <div class="btns">
-    <button onclick="openGarasi()"><span>🏠</span> BEBEK</button>
-    <button onclick="showInfo('DYNO CHECK','Hasil Dyno Terakhir:\n\n28.5 HP @ 9500 RPM\nTorsi: 18.2 Nm\n\nStatus: SIAP BALAP\nRekomendasi: Naikkin HP ke 30 HP pake UP CC.')"><span>🧭</span> DYNO CHECK</button>
-    <button onclick="showInfo('RACE','MODE RACE AKTIF 🏁\n\n- Fuel: Boros dikit, tenaga maksimal\n- Gear: 14-36 buat top speed\n- Knalpot: Plong\n\nSiap gas di 800mdpl!')"><span>🏁</span> RACE</button>
-    <button onclick="showInfo('CLASS','KELAS BALAP:\n\n- BEBEK 130cc STD\n- BEBEK 150cc TU\n- BEBEK 200cc FFA\n\nMotor lo sekarang: CG-BBK-001\nMasuk kelas: 150cc TU')"><span>🏆</span> CLASS</button>
-  </div>
-  <div class="bottom"><div class="coin">💎 12,450</div><div class="gear" onclick="showInfo('SETTING','Setting Garasi:\n\n- Ganti foto motor\n- Ganti nama team\n- Ganti target HP\n\nBilang aja ke Muse mau diubah apa.')">⚙️</div></div>
-  <div id="menuResult" class="result"><h3 id="mTitle"></h3><p id="mText"></p></div>
+<div class="logo"><div class="gz">G-Z</div><div class="mt">MOTOR TUNER</div></div>
+<div class="hero"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80"></div>
+<div class="btns">
+<button onclick="go('garasi')"><span>🏠</span>BEBEK - SETEL MESIN</button>
+<button onclick="go('dyno')"><span>🧭</span>DYNO CHECK - GRAFIK</button>
+<button onclick="go('race')"><span>🏁</span>RACE - BALAPAN BENERAN</button>
+<button onclick="go('garasi')"><span>🏆</span>CLASS - LIAT KELAS</button>
+</div>
+<div class="bottom"><div class="coin">💎 <span id="coin">12450</span></div><div>⚙️ CENGKUDU GARAGE</div></div>
 </div>
 
-<!-- GARASI - GAMBAR KEDUA -->
+<!-- GARASI / TUNING -->
 <div class="screen" id="garasi">
-  <button class="back" onclick="backMenu()">← KEMBALI KE MENU</button>
-  <div class="top">
-    <div class="logo2">⚙️ CENGKUDU<br>GARAGE</div>
-    <div class="power"><small>POWER</small><b id="hpText">28.5 HP</b><i>CG-BBK-001</i><em>CENGKUDU KILLER</em></div>
-  </div>
-  <div class="g-hero"><img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80"></div>
-  <div class="menu">
-    <button onclick="upCC()"><span>🔩</span>UP CC</button>
-    <button onclick="showGarasi('FUEL SETTING','Setting 800mdpl:\n- PJ turun 1 step\n- MJ turun 2 step\n- AFR 12.8 - 13.2')"><span>💧</span>FUEL SETTING</button>
-    <button onclick="showGarasi('CHANGE SOUND','Rekomendasi: Bass Adem / Gahar\nLeher 28-32mm, Silencer 30-35cm')"><span>🔊</span>CHANGE SOUND</button>
-    <button onclick="showGarasi('PULL SETTING','Tanjakan: Gear 14-40, Roller -2gr\nTop Speed: Gear 15-36\nHarian: Gear 14-38')"><span>⬇️</span>PULL SETTING</button>
-  </div>
-  <div class="result" id="gResult"><h3 id="gTitle"></h3><p id="gText"></p></div>
+<button class="back" onclick="go('menu')">← MENU</button>
+<div class="box"><h3>🔩 SETEL MESIN - GESER, LANGSUNG NGARUH</h3>
+<div class="gauge"><div><small>HP</small><b id="hpOut">28.5</b></div><div><small>CC</small><b id="ccOut">150</b></div><div><small>TOP SPEED</small><b id="topOut">135</b></div></div>
+<div class="slider"><label><span>UP CC / Piston</span><span id="ccLabel">150cc</span></label><input type="range" min="110" max="200" value="150" oninput="updateTuning()"></div>
+<div class="slider"><label><span>⛽ FUEL / Bahan Bakar</span><span id="fuelLabel">Normal</span></label><input type="range" min="0" max="100" value="50" oninput="updateTuning()"></div>
+<div class="slider"><label><span>🔊 KNALPOT / Suara</span><span id="exLabel">Standar</span></label><input type="range" min="0" max="100" value="30" oninput="updateTuning()"></div>
+<div class="slider"><label><span>⚙️ GEAR / Tarikan</span><span id="gearLabel">Balance</span></label><input type="range" min="0" max="100" value="50" oninput="updateTuning()"></div>
+<canvas id="dynoCanvas" width="320" height="120"></canvas>
+<button class="bigbtn" onclick="revEngine()">🔊 GASSS - TES SUARA MESIN</button>
+<p style="font-size:12px;color:#aaa;margin-top:8px">Geser slider atas, grafik dyno + HP berubah. Pencet GASSS, dengerin suara berubah sesuai knalpot.</p>
+</div>
+</div>
+
+<!-- DYNO -->
+<div class="screen" id="dyno">
+<button class="back" onclick="go('menu')">← MENU</button>
+<div class="box"><h3>🧭 DYNO CHECK</h3><p id="dynoText" style="line-height:1.7;font-size:14px"></p><canvas id="dynoCanvas2" width="320" height="140"></canvas></div>
+</div>
+
+<!-- RACE -->
+<div class="screen" id="race">
+<button class="back" onclick="go('menu')">← MENU</button>
+<div class="box"><h3>🏁 RACE - 800 MDPL</h3>
+<div class="gauge"><div><small>KM/JAM</small><b id="speedOut">0</b></div><div><small>RPM</small><b id="rpmOut">2000</b></div><div><small>POSISI</small><b id="posOut">3/3</b></div></div>
+<div id="rpmBar"><div id="rpmFill"></div></div>
+<div class="race-track"><div class="road"></div><div class="bike" id="myBike" style="left:10px">🏍️</div><div class="bike" id="enemy1" style="left:10px;bottom:60px">🏍️</div><div class="bike" id="enemy2" style="left:10px;bottom:100px">🏍️</div></div>
+<button class="bigbtn" id="gasBtn" onmousedown="gasOn()" onmouseup="gasOff()" ontouchstart="gasOn()" ontouchend="gasOff()">🏁 TAHAN UNTUK GASSSS</button>
+<button class="bigbtn" style="background:#222;color:#fff;border:1px solid #ff7a00" onclick="resetRace()">ULANG BALAPAN</button>
+<p id="raceResult" style="margin-top:10px;font-weight:900;color:#ffb02e;text-align:center"></p>
+</div>
 </div>
 
 <script>
-function openGarasi(){document.getElementById('menu').classList.remove('active');document.getElementById('garasi').classList.add('active');window.scrollTo(0,0)}
-function backMenu(){document.getElementById('garasi').classList.remove('active');document.getElementById('menu').classList.add('active');window.scrollTo(0,0)}
-function showInfo(t,txt){let b=document.getElementById('menuResult');b.style.display='block';document.getElementById('mTitle').innerText=t;document.getElementById('mText').innerText=txt;b.scrollIntoView({behavior:'smooth'})}
-let cc=150;
-function upCC(){cc=cc>=200?130:cc+20;let hp=(cc*0.19).toFixed(1);document.getElementById('hpText').innerText=hp+' HP';showGarasi('UP CC','CC: '+cc+'cc\nPower: '+hp+' HP\nPiston: '+(cc>160?'63-65mm':'58-62mm'))}
-function showGarasi(t,txt){let b=document.getElementById('gResult');b.style.display='block';document.getElementById('gTitle').innerText=t;document.getElementById('gText').innerText=txt}
+let state={cc:150,fuel:50,ex:30,gear:50,hp:28.5};
+let audioCtx=null;
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id=='dyno')drawDyno2();}
+
+function updateTuning(){
+  let sliders=document.querySelectorAll('#garasi input');
+  state.cc=+sliders[0].value; state.fuel=+sliders[1].value; state.ex=+sliders[2].value; state.gear=+sliders[3].value;
+  let hp = state.cc*0.16 + state.fuel*0.02 + state.ex*0.03 - Math.abs(state.gear-50)*0.02;
+  state.hp=hp;
+  document.getElementById('hpOut').innerText=hp.toFixed(1);
+  document.getElementById('ccOut').innerText=state.cc;
+  document.getElementById('ccLabel').innerText=state.cc+'cc';
+  document.getElementById('fuelLabel').innerText=state.fuel<30?'Irit':state.fuel>70?'Boros - Kenceng':'Normal';
+  document.getElementById('exLabel').innerText=state.ex<30?'Adem':state.ex>70?'Gahar Plong':'Semi Racing';
+  document.getElementById('gearLabel').innerText=state.gear<30?'Tanjakan':state.gear>70?'Top Speed':'Balance';
+  let top=Math.round(90+hp*1.8+ (state.gear-50)*0.3);
+  document.getElementById('topOut').innerText=top;
+  drawDyno();
+}
+function drawDyno(){
+  let c=document.getElementById('dynoCanvas');let ctx=c.getContext('2d');ctx.clearRect(0,0,320,120);ctx.strokeStyle='#ff7a00';ctx.lineWidth=3;ctx.beginPath();
+  for(let x=0;x<=320;x+=10){let rpm=x/320;let y=110 - (Math.pow(rpm,1.5)*80*(state.hp/35) + Math.sin(rpm*5)*5);if(x==0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='12px Arial';ctx.fillText('Grafik Dyno - HP: '+state.hp.toFixed(1),10,15);
+}
+function drawDyno2(){
+  document.getElementById('dynoText').innerText='HP: '+state.hp.toFixed(1)+' HP\nCC: '+state.cc+'cc\nKetinggian: 800 mdpl\n\nKurva di bawah = tenaga dari RPM bawah ke atas. Makin tinggi ujungnya, makin kenceng top speed lo.';
+  let c=document.getElementById('dynoCanvas2');let ctx=c.getContext('2d');ctx.clearRect(0,0,320,140);ctx.strokeStyle='#ffb02e';ctx.lineWidth=3;ctx.beginPath();
+  for(let x=0;x<=320;x+=10){let rpm=x/320;let y=130 - (Math.pow(rpm,1.6)*100*(state.hp/35));if(x==0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+}
+function revEngine(){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    let osc=audioCtx.createOscillator();let gain=audioCtx.createGain();
+    osc.type='sawtooth';
+    let baseFreq=60 + state.ex*0.8 + state.cc*0.2;
+    osc.frequency.setValueAtTime(baseFreq,audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq*3,audioCtx.currentTime+0.6);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq,audioCtx.currentTime+1.2);
+    gain.gain.setValueAtTime(0.25,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+1.3);
+    osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+1.3);
+  }catch(e){alert('Aktifin suara di HP dulu, Jendral. Pencet lagi.')}
+}
+// RACE LOGIC
+let speed=0,rpm=2000,myX=10,e1=10,e2=10,racing=false,gas=false;
+function gasOn(){gas=true;if(!racing){racing=true;raceLoop();}revEngine()}
+function gasOff(){gas=false}
+function raceLoop(){
+  if(!racing) return;
+  if(gas){speed=Math.min(180,speed+2+state.hp*0.05);rpm=Math.min(12000,rpm+300);}
+  else{speed=Math.max(0,speed-1.5);rpm=Math.max(2000,rpm-200);}
+  myX=Math.min(280,myX+speed*0.05);e1=Math.min(280,e1+ (1.2+Math.random()*1.5));e2=Math.min(280,e2+ (1+Math.random()*1.8));
+  document.getElementById('myBike').style.left=myX+'px';
+  document.getElementById('enemy1').style.left=e1+'px';
+  document.getElementById('enemy2').style.left=e2+'px';
+  document.getElementById('speedOut').innerText=Math.round(speed);
+  document.getElementById('rpmOut').innerText=Math.round(rpm);
+  document.getElementById('rpmFill').style.width=(rpm/12000*100)+'%';
+  let pos=1;if(e1>myX)pos++;if(e2>myX)pos++;
+  document.getElementById('posOut').innerText=pos+'/3';
+  if(myX>=280||e1>=280||e2>=280){
+    racing=false;
+    if(myX>=e1&&myX>=e2){document.getElementById('raceResult').innerText='🏆 MENANG! +500 💎';let c=document.getElementById('coin');c.innerText=+c.innerText+500;}
+    else document.getElementById('raceResult').innerText='Kalah... Naikkin CC & Fuel di garasi, coba lagi!';
+    return;
+  }
+  requestAnimationFrame(raceLoop);
+}
+function resetRace(){speed=0;rpm=2000;myX=10;e1=10;e2=10;racing=false;gas=false;document.getElementById('raceResult').innerText='';document.getElementById('myBike').style.left='10px';document.getElementById('enemy1').style.left='10px';document.getElementById('enemy2').style.left='10px';}
+updateTuning();
 </script>
 </body>
 </html>
